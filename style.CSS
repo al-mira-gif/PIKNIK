@@ -77,8 +77,13 @@ body {
 }
 
 @keyframes floatBlob {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(35px, 50px) scale(1.08); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(35px, 50px) scale(1.08);
+    }
 }
 
 /* Floating Photo Bubbles (Behind Text & Cards) */
@@ -89,7 +94,8 @@ body {
     width: 100vw;
     height: 100vh;
     pointer-events: none;
-    z-index: 1; /* Placed BEHIND text and cards */
+    z-index: 1;
+    /* Placed BEHIND text and cards */
     overflow: hidden;
 }
 
@@ -233,29 +239,67 @@ body {
 }
 
 @keyframes floatFloat1 {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(35px, -50px) rotate(8deg); }
-    66% { transform: translate(-25px, -90px) rotate(-6deg); }
-    100% { transform: translate(20px, -130px) rotate(5deg); }
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(35px, -50px) rotate(8deg);
+    }
+
+    66% {
+        transform: translate(-25px, -90px) rotate(-6deg);
+    }
+
+    100% {
+        transform: translate(20px, -130px) rotate(5deg);
+    }
 }
 
 @keyframes floatFloat2 {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(-45px, 35px) rotate(-10deg); }
-    66% { transform: translate(-80px, -40px) rotate(7deg); }
-    100% { transform: translate(-35px, -110px) rotate(-5deg); }
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(-45px, 35px) rotate(-10deg);
+    }
+
+    66% {
+        transform: translate(-80px, -40px) rotate(7deg);
+    }
+
+    100% {
+        transform: translate(-35px, -110px) rotate(-5deg);
+    }
 }
 
 @keyframes floatFloat3 {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(50px, -70px) scale(1.06); }
-    100% { transform: translate(-20px, -120px) scale(0.95); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(50px, -70px) scale(1.06);
+    }
+
+    100% {
+        transform: translate(-20px, -120px) scale(0.95);
+    }
 }
 
 @keyframes floatFloat4 {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    50% { transform: translate(-50px, 60px) rotate(12deg); }
-    100% { transform: translate(25px, 110px) rotate(-8deg); }
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-50px, 60px) rotate(12deg);
+    }
+
+    100% {
+        transform: translate(25px, 110px) rotate(-8deg);
+    }
 }
 
 /* Navigation Bar */
@@ -412,6 +456,7 @@ body {
 .gradient-text {
     background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 50%, #06B6D4 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -717,6 +762,96 @@ body {
     box-shadow: var(--card-shadow);
 }
 
+/* Wide Horizontal Form Layout (Lebar ke Samping) */
+.form-card.form-wide {
+    width: 100%;
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.form-wide .form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    padding-bottom: 15px;
+}
+
+.dark-mode .form-wide .form-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-wide .form-icon {
+    font-size: 36px;
+    margin-bottom: 0;
+}
+
+.form-wide .form-header h2 {
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+
+.booking-form-horizontal {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr auto;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.booking-form-horizontal .form-group {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.booking-form-horizontal .form-group label {
+    white-space: nowrap;
+}
+
+.booking-form-horizontal .form-action {
+    display: flex;
+    align-items: flex-end;
+}
+
+.booking-form-horizontal .btn-submit {
+    margin-top: 0;
+    height: 50px;
+    padding: 0 28px;
+    white-space: nowrap;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-and-ticket-wrapper {
+    margin-top: 35px;
+}
+
+@media (max-width: 992px) {
+    .booking-form-horizontal {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking-form-horizontal .form-action {
+        grid-column: span 2;
+    }
+
+    .booking-form-horizontal .btn-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .booking-form-horizontal {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form-horizontal .form-action {
+        grid-column: span 1;
+    }
+}
+
 .form-header {
     text-align: left;
     margin-bottom: 25px;
@@ -769,7 +904,7 @@ select {
     font-size: 15px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     transition: var(--transition);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
 }
 
 select option {
@@ -971,7 +1106,7 @@ select:focus {
         grid-template-columns: 1fr;
         text-align: center;
     }
-    
+
     .hero-desc {
         margin: 0 auto 30px auto;
     }
@@ -988,4 +1123,475 @@ select:focus {
         display: none;
     }
 }
-
+
+.btn-theme {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(219, 234, 254, 0.9);
+    color: var(--primary-blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    margin-left: 10px;
+}
+
+.btn-theme:hover {
+    transform: scale(1.1);
+    background: var(--primary-blue);
+    color: #ffffff;
+}
+
+/* Complete aesthetic transition overrides for Dark Mode */
+.dark-mode {
+    --bg-light: #0B0F19;
+    --card-bg: rgba(21, 29, 46, 0.8);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+}
+
+.dark-mode .navbar {
+    background: rgba(11, 15, 25, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode input[type="text"],
+.dark-mode input[type="number"],
+.dark-mode select {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #F8FAFC;
+}
+
+.dark-mode select option {
+    background: #0B0F19;
+}
+
+.dark-mode .schedule-table th {
+    background: rgba(37, 99, 235, 0.15);
+    color: var(--primary-soft);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .schedule-table td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .schedule-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .num-badge {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+
+.dark-mode .time-badge {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .footer {
+    background: rgba(11, 15, 25, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .btn-theme {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--primary-soft);
+}
+
+.dark-mode .btn-theme i::before {
+    content: "\f185";
+    /* Swaps moon icon to sun icon in FontAwesome */
+}
+
+/* E-Ticket Confirmation Card Styles */
+.ticket-wrapper {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    border: 2px dashed rgba(37, 99, 235, 0.25);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    animation: ticketFadeIn 0.5s ease-out;
+}
+
+@keyframes ticketFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed rgba(226, 232, 240, 0.9);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.ticket-badge {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-code {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    color: var(--primary-blue);
+    letter-spacing: 0.5px;
+    font-size: 14px;
+}
+
+.ticket-title-section {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.ticket-title-section h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.ticket-title-section p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    background: rgba(240, 244, 249, 0.5);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 22px;
+}
+
+.ticket-info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.info-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 2px;
+}
+
+.ticket-qr-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    padding-top: 20px;
+}
+
+.qr-code-img {
+    font-size: 54px;
+    color: #0F172A;
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.qr-text p {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.qr-text small {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 4px;
+}
+
+.ticket-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ticket-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* Dark mode overrides for E-Ticket */
+.dark-mode .ticket-wrapper {
+    background: var(--card-bg);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+}
+
+.dark-mode .ticket-header {
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .ticket-info-grid {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.dark-mode .qr-code-img {
+    background: #FFFFFF;
+    color: #0F172A;
+    /* keep QR dark */
+}
+
+/* User Profile Card Styles */
+.user-profile-card {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.profile-avatar-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.status-online-dot {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background-color: #10B981;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+}
+
+.profile-details {
+    flex-grow: 1;
+}
+
+.member-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary-blue);
+    background: rgba(37, 99, 235, 0.08);
+    padding: 3px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.profile-email {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 15px;
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    padding-top: 10px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.stat-badge {
+    font-size: 12px;
+    font-weight: 800;
+    color: #10B981;
+}
+
+.stat-lbl {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Dark mode overrides for Profile Card */
+.dark-mode .user-profile-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .profile-avatar {
+    border-color: var(--card-bg);
+}
+
+.dark-mode .status-online-dot {
+    border-color: var(--card-bg);
+}
+
+.dark-mode .member-tag {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--primary-soft);
+}
+
+.dark-mode .profile-stats {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Promo Banner (Full Width Layout) */
+.promo-banner {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 35px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 35px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.promo-banner .grid-pengenalan {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.promo-banner .kolom-foto {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 8px 20px rgba(147, 197, 253, 0.15);
+}
+
+.promo-banner .promo-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    transition: var(--transition);
+}
+
+.promo-banner .promo-img:hover {
+    transform: scale(1.03);
+}
+
+.profile-benefits {
+    margin-top: 20px;
+}
+
+.benefit-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.benefit-list {
+    list-style: none;
+    padding: 0;
+}
+
+.benefit-list li {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.benefit-list li i {
+    color: #10B981;
+}
+
+/* Dark mode overrides for Promo Banner */
+.dark-mode .promo-banner {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+}
+
+.dark-mode .promo-banner .kolom-foto {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .benefit-list li {
+    color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+    .promo-banner .grid-pengenalan {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}

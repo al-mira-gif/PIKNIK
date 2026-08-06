@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="style.CSS">
 </head>
 
-<body>
+<body id="halaman-utama">
 
     <!-- Background Animated Blobs -->
     <div class="bg-glow blob-1"></div>
@@ -51,6 +51,7 @@
             <a href="#fasilitas"><i class="fa-solid fa-star"></i> Fasilitas</a>
             <a href="#jadwal"><i class="fa-solid fa-calendar-days"></i> Jadwal</a>
             <a href="#pemesanan" class="btn-nav"><i class="fa-solid fa-ticket"></i> Pesan Tiket</a>
+            <button id="tombol-tema" class="btn-theme" title="Ganti Mode"><i class="fa-solid fa-moon"></i></button>
         </nav>
     </header>
 
@@ -208,79 +209,171 @@
             </div>
         </section>
 
-        <!-- Booking Form & Promo Section Grid -->
-        <div class="grid-two-columns">
+        <!-- Promo & Fleet Info (Full Width Banner) -->
+        <section class="promo-banner">
+            <div class="grid-pengenalan">
+                <div class="kolom-foto">
+                    <img src="tayolucu.jpg" alt="Foto Bus Tayo Lucu" class="promo-img">
+                </div>
+                <div class="kolom-teks">
+                    <span class="badge-mini"><i class="fa-solid fa-bolt"></i> Armada Utama</span>
+                    <h3>Pesan Tiket Langsung Berangkat</h3>
+                    <p>
+                        Selamat datang di <b>Gasspol Travel</b>. Kami menyediakan perjalanan yang <strong>Aman,
+                            Nyaman, dan Tepat Waktu</strong> dengan armada paling josjis sak Solo Raya.
+                    </p>
+                </div>
+            </div>
 
-            <!-- Booking Form Section -->
-            <section id="pemesanan" class="form-card">
-                <div class="form-header">
-                    <i class="fa-solid fa-ticket-simple form-icon"></i>
+            <div class="extra-info">
+                <hr class="divider">
+                <div class="info-box">
+                    <i class="fa-brands fa-instagram instagram-icon"></i>
+                    <div>
+                        <h4>Informasi Tambahan & Agen Resmi</h4>
+                        <p>Untuk mengecek lokasi agen resmi kami, Anda dapat mengunjungi:</p>
+                        <a href="https://www.instagram.com/althapuuv?igsh=MXV6NDdrMG9vNG1paA==" target="_blank"
+                            class="instagram-link">
+                            <i class="fa-brands fa-instagram"></i> Instagram Kami (@althapuuv)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section (Full Width Horizontal Form / Lebar ke Samping) -->
+        <section id="pemesanan" class="form-card form-wide">
+            <div class="form-header">
+                <i class="fa-solid fa-ticket-simple form-icon"></i>
+                <div class="form-header-text">
                     <h2>Formulir Pemesanan Tiket</h2>
                     <p>Isi data di bawah ini untuk pemesanan cepat!</p>
                 </div>
-                <form id="bookingForm" onsubmit="event.preventDefault(); handleBooking();">
-                    <div class="form-group">
-                        <label for="nama"><i class="fa-solid fa-user"></i> Nama Lengkap Penumpang:</label>
-                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda..." required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="rute"><i class="fa-solid fa-route"></i> Rute Tujuan:</label>
-                        <select id="rute" name="rute" required>
-                            <option value="" disabled selected>-- Pilih Rute Gasspol --</option>
-                            <option value="Jakarta - Australia">Jakarta - Australia</option>
-                            <option value="Solo - Saudi Arabia">Solo - Saudi Arabia</option>
-                            <option value="Bandung - Lautan Api">Bandung - Lautan Api</option>
-                            <option value="Paris - Jerman">Paris - Jerman</option>
-                            <option value="Malang - Surabaya">Malang - Surabaya</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="jumlah"><i class="fa-solid fa-ticket"></i> Jumlah Tiket:</label>
-                        <input type="number" id="jumlah" name="jumlah" min="1" max="100" placeholder="Contoh: 2"
-                            required>
-                    </div>
-
-                    <button type="submit" class="btn btn-submit">
-                        <i class="fa-solid fa-paper-plane"></i> Pesan Sekarang
-                    </button>
-                </form>
-
-                <div id="bookingResult" class="booking-result" style="display: none;"></div>
-            </section>
-
-            <!-- Promo & Fleet Info -->
-            <section class="promo-card">
-                <div class="grid-pengenalan">
-                    <div class="kolom-foto">
-                        <img src="tayolucu.jpg" alt="Foto Bus Tayo Lucu" class="promo-img">
-                    </div>
-                    <div class="kolom-teks">
-                        <span class="badge-mini"><i class="fa-solid fa-bolt"></i> Armada Utama</span>
-                        <h3>Pesan Tiket Langsung Berangkat</h3>
-                        <p>
-                            Selamat datang di <b>Gasspol Travel</b>. Kami menyediakan perjalanan yang <strong>Aman,
-                                Nyaman, dan Tepat Waktu</strong> dengan armada paling josjis sak Solo Raya.
-                        </p>
-                    </div>
+            </div>
+            <form id="bookingForm" class="booking-form-horizontal" onsubmit="event.preventDefault(); handleBooking();">
+                <div class="form-group">
+                    <label for="nama"><i class="fa-solid fa-user"></i> Nama Lengkap Penumpang:</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda..." required>
                 </div>
 
-                <div class="extra-info">
-                    <hr class="divider">
-                    <div class="info-box">
-                        <i class="fa-brands fa-instagram instagram-icon"></i>
-                        <div>
-                            <h4>Informasi Tambahan & Agen Resmi</h4>
-                            <p>Untuk mengecek lokasi agen resmi kami, Anda dapat mengunjungi:</p>
-                            <a href="https://www.instagram.com/althapuuv?igsh=MXV6NDdrMG9vNG1paA==" target="_blank"
-                                class="instagram-link">
-                                <i class="fa-brands fa-instagram"></i> Instagram Kami (@althapuuv)
-                            </a>
+                <div class="form-group">
+                    <label for="rute"><i class="fa-solid fa-route"></i> Rute Tujuan:</label>
+                    <select id="rute" name="rute" required>
+                        <option value="" disabled selected>-- Pilih Rute Gasspol --</option>
+                        <option value="Jakarta - Australia">Jakarta - Australia</option>
+                        <option value="Solo - Saudi Arabia">Solo - Saudi Arabia</option>
+                        <option value="Bandung - Lautan Api">Bandung - Lautan Api</option>
+                        <option value="Paris - Jerman">Paris - Jerman</option>
+                        <option value="Malang - Surabaya">Malang - Surabaya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jumlah"><i class="fa-solid fa-ticket"></i> Jumlah Tiket:</label>
+                    <input type="number" id="jumlah" name="jumlah" min="1" max="100" placeholder="Contoh: 2"
+                        required>
+                </div>
+
+                <div class="form-group form-action">
+                    <button type="submit" id="tombol-pesan" class="btn btn-submit">
+                        <i class="fa-solid fa-paper-plane"></i> Pesan Sekarang
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- User Profile & E-Ticket Result Section -->
+        <div class="profile-and-ticket-wrapper">
+            <!-- User Profile Section -->
+            <section id="profil-pengguna" class="form-card">
+                <div class="form-header">
+                    <i class="fa-solid fa-circle-user form-icon"></i>
+                    <div class="form-header-text">
+                        <h2>Profil Anggota VIP</h2>
+                        <p>Informasi keanggotaan Gasspol Club Anda</p>
+                    </div>
+                </div>
+                <div class="user-profile-card">
+                    <div class="profile-avatar-wrapper">
+                        <img src="foto2.jpg" alt="Foto Profil Altha" class="profile-avatar">
+                        <span class="status-online-dot"></span>
+                    </div>
+                    <div class="profile-details">
+                        <span class="member-tag">VIP Member - Gasspol Club 👑</span>
+                        <h4 class="profile-name">Altha Puuv</h4>
+                        <p class="profile-email">althapuuv@gasspol.com</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-num">42</span>
+                                <span class="stat-lbl">Perjalanan</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num">9,850</span>
+                                <span class="stat-lbl">Poin</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-badge">10% Off</span>
+                                <span class="stat-lbl">Diskon</span>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                        <div class="profile-benefits">
+                            <h4 class="benefit-title"><i class="fa-solid fa-gift"></i> Benefit VIP Aktif:</h4>
+                            <ul class="benefit-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Bebas pilih kursi baris depan</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Akses VIP Lounge gratis</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Bagasi tambahan hingga 30kg</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </section>
+
+            <!-- Ticket Confirmation Container (E-Ticket View) -->
+            <section id="ticketResult" class="form-card ticket-wrapper" style="display: none;">
+                <div class="ticket-header">
+                    <div class="ticket-badge"><i class="fa-solid fa-circle-check"></i> Pesanan Selesai</div>
+                    <span class="booking-code" id="codeDisplay">GSSP-XXXXXX</span>
+                </div>
+                <div class="ticket-body">
+                    <div class="ticket-title-section">
+                        <h3>E-Tiket Resmi</h3>
+                        <p>Gasspol Travel 🚌💨</p>
+                    </div>
+                    <div class="ticket-info-grid">
+                        <div class="ticket-info-item">
+                            <span class="info-label">Nama Penumpang</span>
+                            <span class="info-val" id="nameDisplay">-</span>
+                        </div>
+                        <div class="ticket-info-item">
+                            <span class="info-label">Rute Perjalanan</span>
+                            <span class="info-val" id="routeDisplay">-</span>
+                        </div>
+                        <div class="ticket-info-item">
+                            <span class="info-label">Jumlah Tiket</span>
+                            <span class="info-val" id="qtyDisplay">-</span>
+                        </div>
+                        <div class="ticket-info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-val status-ready">Siap Gasspol! 🔥</span>
+                        </div>
+                    </div>
+                    <div class="ticket-qr-box">
+                        <div class="qr-code-img">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <div class="qr-text">
+                            <p>Scan QR ini di terminal keberangkatan agen resmi Gasspol Travel.</p>
+                            <small>Numpak iki dijamin ndangak-ndangak!</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="ticket-actions">
+                    <button class="btn btn-secondary btn-print" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak Tiket</button>
+                    <button class="btn btn-primary btn-reset" onclick="resetBooking()"><i class="fa-solid fa-rotate-left"></i> Pesan Lagi</button>
+                </div>
+            </section>
+        </div>
 
         </div>
 
@@ -296,25 +389,45 @@
             const nama = document.getElementById('nama').value;
             const rute = document.getElementById('rute').value;
             const jumlah = document.getElementById('jumlah').value;
-            const resultDiv = document.getElementById('bookingResult');
+            const profilCard = document.getElementById('profil-pengguna');
+            const ticketResult = document.getElementById('ticketResult');
 
             if (nama && rute && jumlah) {
-                resultDiv.style.display = 'block';
-                resultDiv.innerHTML = `
-                    <div class="success-alert">
-                        <i class="fa-solid fa-circle-check alert-icon"></i>
-                        <div>
-                            <h4>Pemesanan Berhasil! 🎉</h4>
-                            <p><strong>Nama:</strong> ${nama}</p>
-                            <p><strong>Rute:</strong> ${rute}</p>
-                            <p><strong>Jumlah Tiket:</strong> ${jumlah} Tiket</p>
-                            <p class="alert-note">Matur nuwun! Siap-siap gasspol lan ndangak-ndangak! 🚌💨</p>
-                        </div>
-                    </div>
-                `;
+                // Generate booking code
+                const randomCode = 'GSSP-' + Math.floor(100000 + Math.random() * 900000);
+                
+                // Assign values to ticket elements
+                document.getElementById('codeDisplay').innerText = randomCode;
+                document.getElementById('nameDisplay').innerText = nama;
+                document.getElementById('routeDisplay').innerText = rute;
+                document.getElementById('qtyDisplay').innerText = jumlah + ' Tiket';
+                
+                // Hide profile card, show ticket card (next to form!)
+                profilCard.style.display = 'none';
+                ticketResult.style.display = 'block';
+                
+                // Scroll smoothly to ticket card
+                ticketResult.scrollIntoView({ behavior: 'smooth' });
             }
         }
+
+        function resetBooking() {
+            const bookingForm = document.getElementById('bookingForm');
+            const profilCard = document.getElementById('profil-pengguna');
+            const ticketResult = document.getElementById('ticketResult');
+            
+            // Reset input values
+            bookingForm.reset();
+            
+            // Toggle view back
+            ticketResult.style.display = 'none';
+            profilCard.style.display = 'block';
+            
+            // Scroll back
+            document.getElementById('pemesanan').scrollIntoView({ behavior: 'smooth' });
+        }
     </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
